@@ -65,3 +65,7 @@ Three is a judgement, not a researched number. Change `THRESHOLD` in `remind.py`
 - **Tested on:** Windows 11 only. Recovery, drafting and the compaction count have been tested. The approve, save and open steps haven't yet been run through `/handoff` itself.
 
 To check the recovery script, run `python extract.py --selftest`.
+
+## Licence
+
+[MIT](LICENSE)
