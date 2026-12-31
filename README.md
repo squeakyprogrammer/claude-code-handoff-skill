@@ -1,0 +1,67 @@
+# /handoff for Claude Code
+
+Long Claude Code sessions get compacted: older messages are replaced by a summary, and details go missing. This skill saves what a session knows into your project's own docs, then continues in a new session.
+
+## What it does
+
+1. Recovers the full conversation from the session file on your computer, including everything from before each compaction.
+2. Has a fresh helper compare it with your existing docs and draft the changes. Facts go into the files where they belong, not into one big handoff file.
+3. Shows you the list and waits. No project doc changes until you approve.
+4. Backs up the files it will change, then saves what you approved.
+5. Opens a new session in the Claude desktop app, or gives you a prompt to paste into one.
+
+It also flags facts it couldn't check and any passwords it finds in your docs.
+
+## Install
+
+You need Claude Code, Git, and Python 3 available as `python` (tested with 3.12).
+
+```bash
+git clone https://github.com/squeakyprogrammer/claude-code-handoff-skill ~/.claude/skills/handoff
+```
+
+If `/handoff` doesn't appear in a session that is already open, type `/reload-skills`.
+
+## Use
+
+```
+/handoff
+/handoff next we build the invoices page
+```
+
+It only runs when you type it.
+
+## Optional: a reminder
+
+`remind.py` suggests `/handoff` from a session's third compaction. To turn it on, add this to `~/.claude/settings.json`, merging it with any hooks you already have:
+
+```json
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$HOME/.claude/skills/handoff/remind.py\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+Three is a judgement, not a researched number. Change `THRESHOLD` in `remind.py` to suit you.
+
+## Good to know
+
+- **Private files:** recovered conversations and backups are kept in `~/.claude/handoff` and aren't deleted automatically. They can contain anything you typed, including passwords.
+- **Usage:** the helper reads the whole conversation and the related docs, which can use a lot of tokens on a long session.
+- **Cloud sessions:** these don't load skills from your computer, so it doesn't work there.
+- **It may break:** it reads Claude Code's own session files, and their format could change.
+- **Tested on:** Windows 11 only. Recovery, drafting and the compaction count have been tested. The approve, save and open steps haven't yet been run through `/handoff` itself.
+
+To check the recovery script, run `python extract.py --selftest`.
