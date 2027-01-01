@@ -5,12 +5,11 @@ Long Claude Code sessions get compacted: older messages are replaced by a summar
 ## What it does
 
 1. Recovers the full conversation from the session file on your computer, including everything from before each compaction.
-2. Has a fresh helper compare it with your existing docs and draft the changes. Facts go into the files where they belong, not into one big handoff file.
-3. Shows you the list and waits. No project doc changes until you approve.
-4. Backs up the files it will change, then saves what you approved.
-5. Gives you one line to send after you type `/clear`, such as `Pick up from C:\project\docs\00-index.md`.
+2. Has a fresh helper update your existing docs. Facts go into the files where they belong, not into one big handoff file. If the project has no docs, it makes a small `handoff-docs` folder.
+3. Makes sure the start page covers the whole project: what it is, where it stands, open issues and next steps.
+4. Gives you one line to send after you type `/clear`. Claude then recaps the project and waits for you.
 
-It also flags facts it couldn't check and any passwords it finds in your docs.
+It saves without asking. Every doc it changes is backed up first, it never deletes files, and it doesn't touch your code, commit or push. It also reports any passwords it finds in your docs and the important facts it couldn't check.
 
 And it starts by thanking the session that did the work. Handing over after a long stretch deserves some appreciation.
 
@@ -31,7 +30,11 @@ If `/handoff` doesn't appear in a session that is already open, type `/reload-sk
 /handoff next we build the invoices page
 ```
 
-It only runs when you type it. When it has saved your docs, type `/clear`, then send the line it gives you.
+It only runs when you type it. When it has saved your docs, type `/clear`, then send the line it gives you, such as:
+
+```
+Pick up from C:\project\docs\00-index.md. Recap the project, the open issues and the next steps, then wait for me.
+```
 
 ## Optional: a reminder
 
@@ -61,7 +64,7 @@ Three is a judgement, not a researched number. Change `THRESHOLD` in `remind.py`
 ## Good to know
 
 - **Private files:** recovered conversations and backups are kept in `~/.claude/handoff` and aren't deleted automatically. They can contain anything you typed, including passwords.
-- **Time and usage:** in tests, drafting took about 2 to 4 minutes. The helper reads the whole conversation and the related docs, which can use a lot of tokens on a long session. It checks only what matters most and marks the rest as unchecked.
+- **Time and usage:** in tests on small projects, updating the docs took about 1 to 1.5 minutes. Projects with many docs take longer. The helper reads the whole conversation and the related docs, which can use a lot of tokens on a long session. It checks only what matters most and marks the rest as unchecked.
 - **Cloud sessions:** these don't load skills from your computer, so it doesn't work there.
 - **It may break:** it reads Claude Code's own session files, and their format could change.
 - **Tested on:** Windows 11 only, in the Claude desktop app. The reminder hasn't yet been seen after a live compaction.
