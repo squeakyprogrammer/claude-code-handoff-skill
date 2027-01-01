@@ -5,7 +5,7 @@ Long Claude Code sessions get compacted: older messages are replaced by a summar
 ## What it does
 
 1. Recovers the full conversation from the session file on your computer, including everything from before each compaction.
-2. Has a fresh helper update your existing docs. Facts go into the files where they belong, not into one big handoff file. If the project has no docs, it makes a small `handoff-docs` folder.
+2. Has a fresh helper update your existing docs. Facts go into the files where they belong, not into one big handoff file. If the project has no docs, it makes a small `handoff-docs` folder. Unrelated jobs run from the same folder each get their own.
 3. Makes sure the start page covers the whole project: what it is, where it stands, open issues and next steps.
 4. Gives you one line to send after you type `/clear`. Claude then recaps the project and waits for you.
 
