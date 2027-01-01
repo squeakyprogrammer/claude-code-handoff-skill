@@ -33,7 +33,7 @@ If `/handoff` doesn't appear in a session that is already open, type `/reload-sk
 It only runs when you type it. When it has saved your docs, type `/clear`, then send the line it gives you, such as:
 
 ```
-Pick up from C:\project\docs\00-index.md. Recap the project, the open issues and the next steps, then wait for me.
+Invoice app: pick up where we left off. Recap the project, the open issues and the next steps, then wait for me. Start from C:\project\docs\00-index.md
 ```
 
 ## Optional: a reminder

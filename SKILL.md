@@ -75,10 +75,10 @@ Tell the user, briefly, and without asking a question:
 - passwords or keys found in docs, if any: where they are, and that they should be removed, and changed if still in use
 - the most important things that weren't checked
 - anything still running in this session, such as a server or a long job
-- how to pick up, as numbered steps: type `/clear`, then send the line below, with the real full path
+- how to pick up, as numbered steps: type `/clear`, then send the line below, with the real project name and full path. Keep the name first: the app names the new session after this line. If the folder holds several projects, name the one this session worked on
 
 ```
-Pick up from <full path of the start page>. Recap the project, the open issues and the next steps, then wait for me.
+<Project name>: pick up where we left off. Recap the project, the open issues and the next steps, then wait for me. Start from <full path of the start page>
 ```
 
 Don't open a new session, and don't clear this one yourself. Mention that the old conversation isn't deleted: `/resume` brings it back in a terminal, and the desktop app offers "Undo clear".
