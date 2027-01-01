@@ -1,6 +1,6 @@
 # /handoff for Claude Code
 
-Long Claude Code sessions get compacted: older messages are replaced by a summary, and details go missing. This skill saves what a session knows into your project's own docs, then continues in a new session.
+Long Claude Code sessions get compacted: older messages are replaced by a summary, and details go missing. This skill saves what a session knows into your project's own docs, so you can `/clear` and pick up where you left off.
 
 ## What it does
 
@@ -8,9 +8,11 @@ Long Claude Code sessions get compacted: older messages are replaced by a summar
 2. Has a fresh helper compare it with your existing docs and draft the changes. Facts go into the files where they belong, not into one big handoff file.
 3. Shows you the list and waits. No project doc changes until you approve.
 4. Backs up the files it will change, then saves what you approved.
-5. Opens a new session in the Claude desktop app, or gives you a prompt to paste into one.
+5. Gives you one line to send after you type `/clear`, such as `Pick up from C:\project\docs\00-index.md`.
 
 It also flags facts it couldn't check and any passwords it finds in your docs.
+
+And it starts by thanking the session that did the work. Handing over after a long stretch deserves some appreciation.
 
 ## Install
 
@@ -29,7 +31,7 @@ If `/handoff` doesn't appear in a session that is already open, type `/reload-sk
 /handoff next we build the invoices page
 ```
 
-It only runs when you type it.
+It only runs when you type it. When it has saved your docs, type `/clear`, then send the line it gives you.
 
 ## Optional: a reminder
 
@@ -59,10 +61,10 @@ Three is a judgement, not a researched number. Change `THRESHOLD` in `remind.py`
 ## Good to know
 
 - **Private files:** recovered conversations and backups are kept in `~/.claude/handoff` and aren't deleted automatically. They can contain anything you typed, including passwords.
-- **Usage:** the helper reads the whole conversation and the related docs, which can use a lot of tokens on a long session.
+- **Time and usage:** in tests, drafting took about 2 to 4 minutes. The helper reads the whole conversation and the related docs, which can use a lot of tokens on a long session. It checks only what matters most and marks the rest as unchecked.
 - **Cloud sessions:** these don't load skills from your computer, so it doesn't work there.
 - **It may break:** it reads Claude Code's own session files, and their format could change.
-- **Tested on:** Windows 11 only. Recovery, drafting and the compaction count have been tested. The approve, save and open steps haven't yet been run through `/handoff` itself.
+- **Tested on:** Windows 11 only, in the Claude desktop app. The reminder hasn't yet been seen after a live compaction.
 
 To check the recovery script, run `python extract.py --selftest`.
 
